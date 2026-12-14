@@ -1,38 +1,126 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="하루놀자에서 부산 축제 정보를 찾아보세요. 공식 데이터 출처와 일정 확인 정보를 함께 제공합니다.">
-<meta name="theme-color" content="#164c39">
-<title>하루놀자 | 부산 행사·축제 정보</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루놀자 | 오늘, 어디 갈까?</title>
+<meta name="description" content="전국 축제와 무료 행사, 이번 주말 나들이 정보를 찾아보세요.">
 <style>
-:root{--green:#164c39;--ink:#18352b;--muted:#65756d;--line:#e1e8e2;--bg:#f5f7f3;--gold:#f3c969}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header,main,footer{max-width:1100px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between}header strong{font-size:25px;letter-spacing:-1px}.tagline{color:var(--muted);font-size:13px}
-.hero{padding:clamp(26px,5vw,54px);border-radius:28px;background:linear-gradient(130deg,#164c39,#28745a);color:white}.hero .eyebrow{color:#d4e8d9;font-weight:700}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.15;letter-spacing:-2px;margin:12px 0}.hero p{max-width:650px;color:#e5f0e8}.search{display:flex;gap:8px;margin-top:22px}.search input{flex:1;min-width:0}
-input,select,button{font:inherit;border:1px solid #d5dfd7;border-radius:12px;padding:12px;background:white;color:var(--ink)}button{cursor:pointer}button.active{background:var(--green);color:white;border-color:var(--green)}nav,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.filters select{flex:1;min-width:145px}
-.notice{background:#fff5db;border:1px solid #f0dfad;border-radius:14px;padding:13px 15px;font-size:14px;color:#624b16;margin:18px 0}.status{font-size:13px;color:var(--muted);margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:16px}article{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}article img{width:100%;height:175px;object-fit:cover;background:#e8eee8}article .body{padding:17px;display:flex;flex-direction:column;gap:9px;flex:1}article h3{font-size:19px;line-height:1.35;margin:0}article p{margin:0;color:#53665c;font-size:14px;white-space:pre-line}.badges{display:flex;gap:6px;flex-wrap:wrap}.badge{font-size:12px;border-radius:30px;padding:4px 9px;background:#e8f2e9;color:#245a3c}.badge.unknown{background:#fff2d7;color:#805b14}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.actions a{color:#205c40;font-weight:650;font-size:14px}a{color:#205c40}.empty{padding:28px;background:white;border-radius:16px;color:var(--muted)}footer{font-size:13px;color:var(--muted);padding-bottom:40px}.hidden{display:none!important}
-@media(max-width:560px){header,main,footer{padding:15px}.search{display:block}.search button{width:100%;margin-top:8px}.hero{border-radius:20px}}
+:root{--ink:#17233b;--muted:#68758b;--blue:#3268e8;--bg:#f5f7fb;--line:#e6eaf1;--green:#14845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(125deg,#173d83,#477de8);color:white;padding:34px 18px 28px}
+.wrap{max-width:1100px;margin:auto}header .brand{font-weight:800;letter-spacing:.04em;font-size:14px;opacity:.9}
+h1{font-size:clamp(30px,5vw,46px);margin:14px 0 8px}header p{margin:0;color:#e6edff}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.searchbox{display:flex;gap:8px;margin-top:-1px;background:white;padding:12px;border-radius:16px;box-shadow:0 8px 28px #1b376018}
+input,select,button{font:inherit}input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:13px}
+button,select{border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);cursor:pointer}
+button.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.quick button.active{background:#e9efff;border-color:#9eb8ff;color:#204fc0;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.toolbar select{min-width:140px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px}
+h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-height:270px}
+.card img{width:100%;height:150px;object-fit:cover;background:#e9eef7}
+.noimg{height:105px;background:linear-gradient(130deg,#dce8ff,#eff4ff);display:grid;place-items:center;color:#5172b4;font-size:32px}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap}.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#eef2f8;color:#53627b}
+.badge.free{background:#e5f7ef;color:#08734b}.badge.future{background:#eaf0ff;color:#2858c5}
+.card h3{font-size:17px;line-height:1.4;margin:0}.meta{font-size:13px;color:var(--muted);line-height:1.55}
+.card a{color:var(--blue);font-size:13px;font-weight:700;text-decoration:none;margin-top:auto}
+.empty,.notice{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:560px){.searchbox{flex-direction:column}.searchbox button{width:100%}.toolbar select{flex:1}}
 </style>
 </head>
 <body>
-<header><strong>하루놀자<span style="color:#75a85f">.</span></strong><span class="tagline">부산에서 찾는 즐거운 하루</span></header>
+<header><div class="wrap">
+<div class="brand">HARUNOLJA · 하루놀자</div>
+<h1>오늘, 어디 갈까?</h1>
+<p>전국 축제와 무료 행사, 이번 주말 나들이를 한곳에서 찾아보세요.</p>
+</div></header>
 <main>
-<section class="hero"><span class="eyebrow">축제 · 나들이 · 지역 문화</span><h1>오늘, 어디 갈까?</h1><p>부산의 축제 정보를 한곳에서 찾아보세요. 행사 일정과 이용요금은 방문 전에 공식 안내에서 다시 확인할 수 있도록 출처를 함께 표시합니다.</p><div class="search"><input id="q" placeholder="행사명, 장소, 지역 검색" aria-label="행사 검색"><button id="clear">검색 초기화</button></div></section>
-<nav id="quick"><button class="active" data-mode="all">전체</button><button data-mode="free">무료 확인</button><button data-mode="paid">유료·조건부</button><button data-mode="unknown">요금 확인 필요</button></nav>
-<div class="filters"><select id="region" aria-label="지역 선택"><option value="">전체 지역</option></select><select id="sort" aria-label="정렬"><option value="name">행사명순</option><option value="region">지역순</option></select><button id="reload">정보 다시 불러오기</button></div>
-<div class="notice"><b>정보 이용 안내</b><br>부산축제정보 API는 축제 기본정보를 제공하며, 일부 일정·요금이 비어 있거나 과거 정보일 수 있습니다. 이 페이지는 API 원본의 일정이 현재 유효하다고 보장하지 않습니다. 방문 전 행사 공식 홈페이지 또는 주최 측에서 개최 여부와 날짜를 확인하세요.</div>
-<div class="status" id="status" role="status">행사 정보를 불러오는 중입니다…</div><section class="grid" id="cards" aria-live="polite"></section>
-<h2>공식 정보 확인</h2><p><a href="https://www.busan.go.kr/" target="_blank" rel="noopener">부산광역시</a> · <a href="https://www.visitbusan.net/" target="_blank" rel="noopener">비짓부산</a> · <a href="https://www.data.go.kr/" target="_blank" rel="noopener">공공데이터포털</a></p>
-</main><footer>하루놀자 · 행사 정보 출처: 부산광역시 부산축제정보 Open API · 정보가 오래되었거나 잘못된 경우 공식 주최 측 정보를 우선해 주세요.</footer>
+<div class="searchbox">
+<input id="q" type="search" placeholder="행사명, 지역, 장소를 검색하세요">
+<button class="primary" id="searchBtn">검색</button>
+</div>
+<div class="quick" id="quick">
+<button data-mode="all" class="active">전체 행사</button>
+<button data-mode="free">무료 행사</button>
+<button data-mode="weekend">이번 주말</button>
+<button data-mode="upcoming">개최 예정</button>
+</div>
+<div class="toolbar">
+<select id="region"><option value="">전국 모든 지역</option></select>
+<select id="sort"><option value="date">개최일 빠른순</option><option value="name">이름순</option></select>
+<span class="muted" id="updated">데이터 확인 중…</span>
+</div>
+<div class="sectionhead"><div><h2 id="heading">전국 행사</h2><div class="muted" id="count"></div></div></div>
+<div id="cards" class="grid"><div class="notice">행사 정보를 불러오고 있습니다.</div></div>
+<footer>
+정보 출처: 부산광역시 부산축제정보 및 전국문화축제표준데이터.<br>
+행사 일정·요금은 주최 측 사정으로 변경될 수 있습니다. 방문 전 공식 홈페이지에서 반드시 확인하세요.<br>
+날짜가 확인되지 않은 반복·상시 행사는 정확한 일정 확인을 위해 목록에서 제외될 수 있습니다.
+</footer>
+</main>
 <script>
-const $=id=>document.getElementById(id);let allEvents=[];let mode='all';
-function imageUrl(v){if(!v)return '';if(/^https?:\/\//i.test(v))return v;if(v.startsWith('/'))return 'https://www.visitbusan.net'+v;return 'https://www.visitbusan.net/'+v.replace(/^\//,'')}
-function feeType(v){const s=(v||'').trim();if(!s)return 'unknown';if(s.includes('무료')&&!/(유료|별도|일부)/.test(s))return 'free';if(s.includes('무료'))return 'unknown';return 'paid'}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){let q=$('q').value.trim().toLowerCase(),region=$('region').value;let list=allEvents.filter(e=>{let f=feeType(e.fee);return(!region||e.region===region)&&(mode==='all'||mode===f)&&[e.title,e.region,e.place,e.address,e.description].join(' ').toLowerCase().includes(q)});list.sort((a,b)=>$('sort').value==='region'?String(a.region).localeCompare(String(b.region),'ko'):String(a.title).localeCompare(String(b.title),'ko'));$('cards').replaceChildren();$('status').textContent=`수집 자료 ${allEvents.length}건 · 현재 표시 ${list.length}건`;
-if(!list.length){$('cards').innerHTML='<div class="empty">표시할 행사 정보가 없습니다. 수집 프로그램 실행 여부와 data/events.json 파일을 확인해 주세요.</div>';return}
-for(const e of list){const f=feeType(e.fee),feeLabel=f==='free'?'무료 표기':f==='paid'?'유료·조건부':'요금 확인 필요';let card=document.createElement('article');let img=imageUrl(e.image||e.thumbnail);card.innerHTML=`${img?`<img loading="lazy" src="${safe(img)}" alt="${safe(e.title)} 행사 이미지" onerror="this.remove()">`:''}<div class="body"><div class="badges"><span class="badge">${safe(e.region||'지역 미상')}</span><span class="badge ${f==='unknown'?'unknown':''}">${feeLabel}</span></div><h3>${safe(e.title||'이름 미상 행사')}</h3><p><b>장소</b> ${safe(e.place||e.address||'장소 확인 필요')}</p><p><b>기간 정보</b> ${safe(e.period||e.time||'공식 일정 확인 필요')}</p><p><b>요금</b> ${safe(e.fee||'확인 필요')}</p>${e.description?`<p>${safe(e.description).slice(0,260)}${String(e.description).length>260?'…':''}</p>`:''}<div class="actions">${e.website?`<a href="${safe(e.website)}" target="_blank" rel="noopener">공식 홈페이지</a>`:''}${e.address?`<a href="https://map.naver.com/p/search/${encodeURIComponent(e.address)}" target="_blank" rel="noopener">지도 보기</a>`:''}</div><small>출처: 부산광역시 부산축제정보 · 일정 재확인 필요</small></div>`;$('cards').append(card)} }
-async function load(){ $('status').textContent='행사 정보를 불러오는 중입니다…';try{const res=await fetch('./data/events.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('데이터 파일을 찾을 수 없습니다 ('+res.status+')');const data=await res.json();allEvents=Array.isArray(data.events)?data.events:[];const regions=[...new Set(allEvents.map(e=>e.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));$('region').innerHTML='<option value="">전체 지역</option>'+regions.map(r=>`<option value="${safe(r)}">${safe(r)}</option>`).join('');const updated=data.updated_at?new Date(data.updated_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'확인 불가';$('status').textContent=`마지막 데이터 수집: ${updated} · 총 ${allEvents.length}건`;render()}catch(err){allEvents=[];$('status').textContent='자동 수집 데이터 연결 전: '+err.message;$('cards').innerHTML='<div class="empty">아직 행사 데이터 파일을 읽지 못했습니다. GitHub Actions 실행이 성공해 data/events.json이 생성되었는지 확인해 주세요.</div>'}}
-$('quick').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('#quick button').forEach(x=>x.classList.toggle('active',x===b));render()});['q','region','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('clear').onclick=()=>{$('q').value='';$('region').value='';mode='all';document.querySelectorAll('#quick button').forEach(x=>x.classList.toggle('active',x.dataset.mode==='all'));render()};$('reload').onclick=load;load();
-</script></body></html>
+const DATA_URL = './data/events.json';
+let allEvents = [], mode = 'all';
+const $ = id => document.getElementById(id);
+function parseDate(v){if(!v)return null;const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?null:d}
+function isFree(fee){const s=String(fee||'').replace(/\s/g,'').toLowerCase();return s==='무료'||s.includes('무료(')||s.includes('무료※')||s.includes('무료(체험비')}
+function weekendRange(){
+ const now=new Date();const day=now.getDay();let sat=new Date(now);sat.setHours(0,0,0,0);
+ sat.setDate(now.getDate()+(day===0?6:day===6?0:6-day));
+ const sun=new Date(sat);sun.setDate(sat.getDate()+1);sun.setHours(23,59,59,999);
+ return [sat,sun];
+}
+function inWeekend(e){
+ const [sat,sun]=weekendRange();const s=parseDate(e.start_date),end=parseDate(e.end_date);
+ if(!s||!end)return false;return s<=sun&&end>=sat;
+}
+function cleanText(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+function render(){
+ const q=$('q').value.trim().toLowerCase(), region=$('region').value;
+ let rows=allEvents.filter(e=>{
+  const hay=[e.title,e.region,e.place,e.address].join(' ').toLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(region&&!String(e.region||'').includes(region)&&!String(e.address||'').includes(region))return false;
+  if(mode==='free'&&!isFree(e.fee))return false;
+  if(mode==='weekend'&&!inWeekend(e))return false;
+  if(mode==='upcoming'){const s=parseDate(e.start_date);if(!s||s<new Date(new Date().toDateString()))return false}
+  return true;
+ });
+ if($('sort').value==='name')rows.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ko'));
+ else rows.sort((a,b)=>(a.start_date||'9999').localeCompare(b.start_date||'9999'));
+ $('heading').textContent=({all:'전국 행사',free:'무료 행사',weekend:'이번 주말 행사',upcoming:'개최 예정 행사'})[mode];
+ $('count').textContent=`총 ${rows.length.toLocaleString()}개`;
+ $('cards').innerHTML=rows.length?rows.map(e=>{
+  const free=isFree(e.fee), img=e.image||e.thumbnail||'';
+  const date=e.period_text||[e.start_date,e.end_date].filter(Boolean).join(' ~ ')||'일정 확인 필요';
+  const link=e.website&&/^https?:\/\//i.test(e.website)?e.website:'';
+  return `<article class="card">${img?`<img src="${img}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="noimg">🎉</div>`}
+  <div class="body"><div class="badges"><span class="badge">${cleanText(e.region)||'지역 확인'}</span><span class="badge ${free?'free':''}">${free?'무료':cleanText(e.fee)||'요금 확인'}</span><span class="badge future">${e.date_status==='expired'?'종료':'일정 확인'}</span></div>
+  <h3>${cleanText(e.title)||'행사명 미확인'}</h3><div class="meta">📍 ${cleanText(e.place||e.address)||'장소 확인 필요'}<br>📅 ${cleanText(date)}</div>
+  ${link?`<a href="${link}" target="_blank" rel="noopener">공식 정보 확인 ↗</a>`:'<span class="muted">공식 일정 확인 필요</span>'}</div></article>`;
+ }).join(''):'<div class="empty">조건에 맞는 행사가 없어요. 다른 지역이나 필터를 선택해 보세요.</div>';
+}
+async function init(){
+ try{
+  const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('데이터 파일을 불러오지 못했습니다.');
+  const data=await r.json();allEvents=Array.isArray(data.events)?data.events:[];
+  const regions=[...new Set(allEvents.map(e=>String(e.region||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+  regions.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;$('region').appendChild(o)});
+  $('updated').textContent=data.updated_at?`마지막 업데이트: ${new Date(data.updated_at).toLocaleString('ko-KR')}`:'데이터 업데이트 시간 확인 불가';
+  render();
+ }catch(err){$('cards').innerHTML=`<div class="empty">${err.message}<br>잠시 후 다시 방문해 주세요.</div>`;$('updated').textContent='데이터 연결 오류'}
+}
+document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#quick button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;render()}));
+$('searchBtn').addEventListener('click',render);$('q').addEventListener('input',render);$('region').addEventListener('change',render);$('sort').addEventListener('change',render);
+init();
+</script>
+</body></html>
