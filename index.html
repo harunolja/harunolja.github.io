@@ -1,126 +1,85 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하루놀자 | 오늘, 어디 갈까?</title>
-<meta name="description" content="전국 축제와 무료 행사, 이번 주말 나들이 정보를 찾아보세요.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하루놀자 | 전국 나들이·축제·가볼 만한 곳</title>
+<meta name="description" content="전국 축제, 무료 행사, 가볼 만한 곳을 가까운 거리와 일정별로 찾아보세요.">
+<meta name="theme-color" content="#17684e">
 <style>
-:root{--ink:#17233b;--muted:#68758b;--blue:#3268e8;--bg:#f5f7fb;--line:#e6eaf1;--green:#14845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header{background:linear-gradient(125deg,#173d83,#477de8);color:white;padding:34px 18px 28px}
-.wrap{max-width:1100px;margin:auto}header .brand{font-weight:800;letter-spacing:.04em;font-size:14px;opacity:.9}
-h1{font-size:clamp(30px,5vw,46px);margin:14px 0 8px}header p{margin:0;color:#e6edff}
-main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
-.searchbox{display:flex;gap:8px;margin-top:-1px;background:white;padding:12px;border-radius:16px;box-shadow:0 8px 28px #1b376018}
-input,select,button{font:inherit}input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:13px}
-button,select{border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);cursor:pointer}
-button.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:700}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.quick button.active{background:#e9efff;border-color:#9eb8ff;color:#204fc0;font-weight:700}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.toolbar select{min-width:140px}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px}
-h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-height:270px}
-.card img{width:100%;height:150px;object-fit:cover;background:#e9eef7}
-.noimg{height:105px;background:linear-gradient(130deg,#dce8ff,#eff4ff);display:grid;place-items:center;color:#5172b4;font-size:32px}
-.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.badges{display:flex;gap:6px;flex-wrap:wrap}.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#eef2f8;color:#53627b}
-.badge.free{background:#e5f7ef;color:#08734b}.badge.future{background:#eaf0ff;color:#2858c5}
-.card h3{font-size:17px;line-height:1.4;margin:0}.meta{font-size:13px;color:var(--muted);line-height:1.55}
-.card a{color:var(--blue);font-size:13px;font-weight:700;text-decoration:none;margin-top:auto}
-.empty,.notice{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
-footer{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.7}
-@media(max-width:560px){.searchbox{flex-direction:column}.searchbox button{width:100%}.toolbar select{flex:1}}
+:root{--ink:#203c34;--muted:#62746c;--accent:#17684e;--lime:#e5f3d4;--bg:#f7f9f5;--line:#e1e8e0;--white:#fff;--sand:#f5e9ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #eeb658;outline-offset:3px}a{color:var(--accent)}.wrap{max-width:1160px;margin:auto;padding:0 24px}header{background:white;border-bottom:1px solid var(--line)}.head{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:27px;font-weight:900;color:var(--accent);letter-spacing:-1.7px}.logo span{color:#93b75e}.location{border:1px solid #d6e4d8;border-radius:100px;background:white;font-weight:700;padding:10px 15px;color:var(--accent)}main{padding:26px 0 50px}.hero{background:#dceccf;display:grid;grid-template-columns:1.6fr 1fr;border-radius:28px;overflow:hidden;min-height:236px}.hero-content{padding:35px 38px;align-self:center}.hero h1{font-size:clamp(32px,4vw,52px);line-height:1.12;letter-spacing:-2.8px;margin:0 0 12px}.hero p{margin:0 0 23px;color:#456353}.search{display:flex;background:white;border-radius:15px;padding:6px;border:1px solid #d4e3d2;gap:6px}.search input{width:100%;min-width:0;border:0;background:transparent;padding:10px 12px;color:var(--ink)}.search button,.primary{border:0;background:var(--accent);color:white;font-weight:700;border-radius:10px;white-space:nowrap;padding:10px 18px}.hero-photo{position:relative;background:#c0d8ad;min-height:200px;overflow:hidden;display:grid;place-items:center;color:#3a624b}.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-photo small{position:absolute;bottom:8px;right:10px;z-index:1;background:#ffffffde;padding:3px 8px;border-radius:8px}.hero-photo .fallback{font-size:65px;line-height:1}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 16px}.tabs button{color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px;padding:11px 17px;font-weight:700}.tabs button.active{background:var(--accent);color:white;border-color:var(--accent)}.filter-bar{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px}.filter-bar select,.filter-bar button{border:1px solid #dce5da;background:white;border-radius:10px;color:var(--ink);padding:10px 12px}.filter-bar select{min-width:135px}.status{color:var(--muted);font-size:13px;margin:12px 0}.section-title{display:flex;align-items:end;justify-content:space-between;margin:23px 0 14px;gap:10px}.section-title h2{font-size:26px;letter-spacing:-1px;line-height:1.2;margin:0}.count{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .18s,transform .18s}.card:hover{box-shadow:0 8px 26px #203c3418;transform:translateY(-2px)}.photo{aspect-ratio:1.8;position:relative;overflow:hidden;background:#e6eddf;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo .placeholder{font-size:34px;color:#50775b}.photo .credit{position:absolute;bottom:6px;right:6px;background:#ffffffdb;border-radius:6px;padding:2px 5px;color:#344f43;font-size:10px}.card-content{padding:17px;display:flex;flex-direction:column;flex:1;gap:8px}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:12px;padding:3px 8px;border-radius:7px;background:#eef2eb;color:#496458;font-weight:600}.tag.free{background:#dff2df;color:#17684e}.tag.event{background:#f9ead3;color:#805b23}.tag.distance{background:#e0ede8;color:#216b52}.card h3{font-size:19px;line-height:1.4;letter-spacing:-.45px;margin:0;overflow-wrap:anywhere}.meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.card-bottom{margin-top:auto;border-top:1px solid #edf0eb;display:flex;align-items:center;justify-content:space-between;padding-top:10px;gap:10px}.detail-link{border:0;background:transparent;color:var(--accent);padding:4px 0;font-weight:700}.heart{background:white;border:1px solid #dbe6d8;border-radius:9px;color:var(--accent);padding:4px 9px;font-size:15px}.empty{grid-column:1/-1;text-align:center;background:white;border:1px solid var(--line);padding:36px 18px;border-radius:15px;color:var(--muted)}.more{display:block;margin:24px auto 0;border:1px solid #c6d9ca;border-radius:12px;padding:11px 24px;background:white;color:var(--accent);font-weight:700}.more[hidden]{display:none}footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:12px}footer p{margin:6px 0}dialog{border:0;border-radius:22px;width:min(710px,calc(100% - 24px));padding:0;max-height:90vh;background:white;color:var(--ink);box-shadow:0 16px 70px #122b2750}dialog::backdrop{background:#13282099}.modal-top{position:sticky;top:0;z-index:3;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}.modal-top button{background:#eef3eb;border:0;border-radius:50%;width:34px;height:34px;font-size:20px}.detail-body{padding:22px}.detail-body h2{font-size:26px;line-height:1.3;margin:0 0 10px}.detail-photo{max-height:280px;width:100%;object-fit:cover;border-radius:14px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.fact{background:#f5f8f3;padding:13px;border-radius:10px;overflow-wrap:anywhere}.fact b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.detail-section{border-top:1px solid var(--line);padding:15px 0}.detail-section h3{font-size:18px;margin:0 0 9px}.detail-section p{margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}.links{display:flex;flex-wrap:wrap;gap:8px}.links a,.links button{border:1px solid #d5e4d4;color:var(--accent);background:white;border-radius:9px;text-decoration:none;font-weight:700;padding:9px 12px}.links a.primary{color:white;background:var(--accent);border-color:var(--accent)}.visitor-row{display:flex;justify-content:space-between;border-bottom:1px solid #e9eee5;padding:6px 0}.warning{color:#79551b;background:#fff4df;padding:9px 12px;border-radius:9px;font-size:12px}.nearby-list{display:grid;gap:8px}.nearby-list button{text-align:left;color:var(--ink);border:1px solid var(--line);background:#f8faf6;border-radius:10px;padding:11px}.nearby-list small{color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{padding:26px}.hero{grid-template-columns:1.5fr 1fr}}@media(max-width:590px){.wrap{padding:0 15px}.head{height:60px}.logo{font-size:24px}.location{font-size:12px;padding:8px 10px}main{padding-top:15px}.hero{grid-template-columns:1fr}.hero-content{padding:25px 20px}.hero-photo{display:none}.hero h1{font-size:35px;letter-spacing:-1.8px}.tabs{gap:6px;margin:17px 0 12px}.tabs button{padding:9px 10px;font-size:13px}.filter-bar select{flex:1;min-width:110px}.grid{gap:10px}.card-content{padding:11px}.card h3{font-size:16px}.card .meta{font-size:12px}.photo .credit{font-size:9px}.section-title h2{font-size:22px}.detail-grid{grid-template-columns:1fr}.detail-body{padding:17px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="brand">HARUNOLJA · 하루놀자</div>
-<h1>오늘, 어디 갈까?</h1>
-<p>전국 축제와 무료 행사, 이번 주말 나들이를 한곳에서 찾아보세요.</p>
-</div></header>
-<main>
-<div class="searchbox">
-<input id="q" type="search" placeholder="행사명, 지역, 장소를 검색하세요">
-<button class="primary" id="searchBtn">검색</button>
-</div>
-<div class="quick" id="quick">
-<button data-mode="all" class="active">전체 행사</button>
-<button data-mode="free">무료 행사</button>
-<button data-mode="weekend">이번 주말</button>
-<button data-mode="upcoming">개최 예정</button>
-</div>
-<div class="toolbar">
-<select id="region"><option value="">전국 모든 지역</option></select>
-<select id="sort"><option value="date">개최일 빠른순</option><option value="name">이름순</option></select>
-<span class="muted" id="updated">데이터 확인 중…</span>
-</div>
-<div class="sectionhead"><div><h2 id="heading">전국 행사</h2><div class="muted" id="count"></div></div></div>
-<div id="cards" class="grid"><div class="notice">행사 정보를 불러오고 있습니다.</div></div>
-<footer>
-정보 출처: 부산광역시 부산축제정보 및 전국문화축제표준데이터.<br>
-행사 일정·요금은 주최 측 사정으로 변경될 수 있습니다. 방문 전 공식 홈페이지에서 반드시 확인하세요.<br>
-날짜가 확인되지 않은 반복·상시 행사는 정확한 일정 확인을 위해 목록에서 제외될 수 있습니다.
-</footer>
-</main>
+<header><div class="wrap head"><div class="logo">하루놀자<span>.</span></div><button class="location" id="loc">⌖ 내 위치로 찾기</button></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="hero-content"><h1>오늘, 어디로 떠날까?</h1><p>가까운 축제와 무료 행사, 전국 가볼 만한 곳을 찾아보세요.</p><form class="search" id="search"><input type="search" id="q" aria-label="행사와 장소 검색" placeholder="행사명, 여행지, 지역 검색"><button>검색</button></form></div><div class="hero-photo" id="heroPhoto"><span class="fallback" aria-hidden="true">🌿</span></div></section>
+<nav class="tabs" id="tabs" aria-label="메뉴"><button data-mode="all" class="active">전체</button><button data-mode="events">축제·행사</button><button data-mode="places">가볼 만한 곳</button><button data-mode="free">무료 행사</button><button data-mode="weekend">이번 주말</button><button data-mode="saved">♡ 저장</button></nav>
+<div class="filter-bar"><select id="province" aria-label="시도 선택"><option value="">전국</option></select><select id="district" aria-label="시군구 선택"><option value="">전체 시·군·구</option></select><select id="sort" aria-label="정렬"><option value="default">추천순</option><option value="distance">가까운 순</option><option value="date">행사 시작일순</option><option value="name">이름순</option></select><button id="reset">초기화</button></div>
+<div class="status" id="status" role="status">정보를 불러오는 중입니다.</div>
+<div class="status" id="locStatus" role="status"></div>
+<div class="section-title"><h2 id="heading">추천 나들이</h2><span class="count" id="count"></span></div><div id="cards" class="grid"><div class="empty">잠시만 기다려 주세요.</div></div><button class="more" id="more" hidden>더 보기</button>
+</div></main>
+<footer><div class="wrap"><strong>하루놀자</strong><p>행사 및 장소 정보: 한국관광공사 TourAPI · 전국문화축제표준데이터 · 부산광역시. 사진은 제공기관 원본을 표시합니다.</p><p>일정·요금·운영시간은 변경될 수 있습니다. 방문 전에 공식 안내를 확인해 주세요. 방문 통계는 지역 단위 자료이며 행사 자체 방문객이나 실시간 혼잡도가 아닙니다.</p><p><a href="https://www.data.go.kr/" target="_blank" rel="noopener">공공데이터포털</a> · <a href="https://datalab.visitkorea.or.kr/" target="_blank" rel="noopener">한국관광 데이터랩</a></p></div></footer>
+<dialog id="detail"><div class="modal-top"><strong>상세 정보</strong><button id="close" aria-label="닫기">×</button></div><div class="detail-body" id="detailBody"></div></dialog>
 <script>
-const DATA_URL = './data/events.json';
-let allEvents = [], mode = 'all';
-const $ = id => document.getElementById(id);
-function parseDate(v){if(!v)return null;const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?null:d}
-function isFree(fee){const s=String(fee||'').replace(/\s/g,'').toLowerCase();return s==='무료'||s.includes('무료(')||s.includes('무료※')||s.includes('무료(체험비')}
-function weekendRange(){
- const now=new Date();const day=now.getDay();let sat=new Date(now);sat.setHours(0,0,0,0);
- sat.setDate(now.getDate()+(day===0?6:day===6?0:6-day));
- const sun=new Date(sat);sun.setDate(sat.getDate()+1);sun.setHours(23,59,59,999);
- return [sat,sun];
-}
-function inWeekend(e){
- const [sat,sun]=weekendRange();const s=parseDate(e.start_date),end=parseDate(e.end_date);
- if(!s||!end)return false;return s<=sun&&end>=sat;
-}
-function cleanText(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
-function render(){
- const q=$('q').value.trim().toLowerCase(), region=$('region').value;
- let rows=allEvents.filter(e=>{
-  const hay=[e.title,e.region,e.place,e.address].join(' ').toLowerCase();
-  if(q&&!hay.includes(q))return false;
-  if(region&&!String(e.region||'').includes(region)&&!String(e.address||'').includes(region))return false;
-  if(mode==='free'&&!isFree(e.fee))return false;
-  if(mode==='weekend'&&!inWeekend(e))return false;
-  if(mode==='upcoming'){const s=parseDate(e.start_date);if(!s||s<new Date(new Date().toDateString()))return false}
-  return true;
- });
- if($('sort').value==='name')rows.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ko'));
- else rows.sort((a,b)=>(a.start_date||'9999').localeCompare(b.start_date||'9999'));
- $('heading').textContent=({all:'전국 행사',free:'무료 행사',weekend:'이번 주말 행사',upcoming:'개최 예정 행사'})[mode];
- $('count').textContent=`총 ${rows.length.toLocaleString()}개`;
- $('cards').innerHTML=rows.length?rows.map(e=>{
-  const free=isFree(e.fee), img=e.image||e.thumbnail||'';
-  const date=e.period_text||[e.start_date,e.end_date].filter(Boolean).join(' ~ ')||'일정 확인 필요';
-  const link=e.website&&/^https?:\/\//i.test(e.website)?e.website:'';
-  return `<article class="card">${img?`<img src="${img}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="noimg">🎉</div>`}
-  <div class="body"><div class="badges"><span class="badge">${cleanText(e.region)||'지역 확인'}</span><span class="badge ${free?'free':''}">${free?'무료':cleanText(e.fee)||'요금 확인'}</span><span class="badge future">${e.date_status==='expired'?'종료':'일정 확인'}</span></div>
-  <h3>${cleanText(e.title)||'행사명 미확인'}</h3><div class="meta">📍 ${cleanText(e.place||e.address)||'장소 확인 필요'}<br>📅 ${cleanText(date)}</div>
-  ${link?`<a href="${link}" target="_blank" rel="noopener">공식 정보 확인 ↗</a>`:'<span class="muted">공식 일정 확인 필요</span>'}</div></article>`;
- }).join(''):'<div class="empty">조건에 맞는 행사가 없어요. 다른 지역이나 필터를 선택해 보세요.</div>';
-}
-async function init(){
- try{
-  const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('데이터 파일을 불러오지 못했습니다.');
-  const data=await r.json();allEvents=Array.isArray(data.events)?data.events:[];
-  const regions=[...new Set(allEvents.map(e=>String(e.region||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
-  regions.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;$('region').appendChild(o)});
-  $('updated').textContent=data.updated_at?`마지막 업데이트: ${new Date(data.updated_at).toLocaleString('ko-KR')}`:'데이터 업데이트 시간 확인 불가';
-  render();
- }catch(err){$('cards').innerHTML=`<div class="empty">${err.message}<br>잠시 후 다시 방문해 주세요.</div>`;$('updated').textContent='데이터 연결 오류'}
-}
-document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#quick button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;render()}));
-$('searchBtn').addEventListener('click',render);$('q').addEventListener('input',render);$('region').addEventListener('change',render);$('sort').addEventListener('change',render);
-init();
+"use strict";
+const $=id=>document.getElementById(id), state={mode:"all",all:[],visitors:{},location:null,limit:30,selected:null,saved:[]};
+try{state.saved=JSON.parse(localStorage.getItem("harunolja-saved-v5")||"[]");if(!Array.isArray(state.saved))state.saved=[]}catch{}
+const labels={all:"추천 나들이",events:"축제·행사",places:"가볼 만한 곳",free:"무료 행사",weekend:"이번 주말 행사",saved:"저장한 장소"};
+const provinces=["서울","인천","경기","강원","대전","세종","충북","충남","대구","경북","부산","울산","경남","광주","전북","전남","제주"];
+const aliases=[["서울","서울"],["부산","부산"],["인천","인천"],["대구","대구"],["대전","대전"],["광주","광주"],["울산","울산"],["세종","세종"],["경기도","경기"],["강원","강원"],["충청북","충북"],["충청남","충남"],["경상북","경북"],["경상남","경남"],["전라북","전북"],["전북","전북"],["전라남","전남"],["제주","제주"]];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function url(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function koreaDay(d=new Date()){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
+function iso(v){return /^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?String(v):""}
+function weekend(){let d=new Date(koreaDay()+"T12:00:00Z");let day=d.getUTCDay();d.setUTCDate(d.getUTCDate()+(day===0?-1:(6-day)));let s=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+1);return [s,d.toISOString().slice(0,10)]}
+function getProvince(e){if(provinces.includes(e.region))return e.region;const s=String(e.address||e.region||"");const a=aliases.find(([p])=>s.startsWith(p));return a?a[1]:(e.source?.includes("부산")?"부산":"지역 미확인")}
+function isValid(e){return e.kind==="place"||(iso(e.start_date)&&iso(e.end_date)&&e.start_date<=e.end_date&&e.end_date>=koreaDay()&&!(e.start_date.slice(0,4)===e.end_date.slice(0,4)&&e.start_date.endsWith("-01-01")&&e.end_date.endsWith("-12-31")))}
+function normalize(e,kind){const f=String(e.fee||"");let p=getProvince(e);let area=e.district||String(e.address||"").split(/\s+/)[1]||"";if(!/[시군구]$/.test(area))area="";return {...e,kind:e.kind||kind,region:p,district:area,fee_kind:e.fee_kind||(/^무료$/.test(f)?"free":"unknown")}}
+function point(e){let a=e.latitude,b=e.longitude;if(a==null||b==null||a===""||b==="")return null;a=Number(a);b=Number(b);return Number.isFinite(a)&&Number.isFinite(b)&&a>=32&&a<=40&&b>=122&&b<=133?[a,b]:null}
+function km(p,q){if(!p||!q)return null;const rad=x=>x*Math.PI/180;const a=Math.sin(rad(q[0]-p[0])/2)**2+Math.cos(rad(p[0]))*Math.cos(rad(q[0]))*Math.sin(rad(q[1]-p[1])/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,a)))}
+function distance(e){return km(state.location,point(e))}
+function df(d){return d===null?"":d<1?Math.round(d*1000)+"m":d.toFixed(1)+"km"}
+function price(e){return ({free:"무료",mixed:"일부 유료",paid:"유료",unknown:"요금 확인"})[e.fee_kind]||"요금 확인"}
+function when(e){return e.kind==="place"?(e.category||"관광지"):[e.start_date,e.end_date].filter(Boolean).filter((x,i,a)=>i===0||x!==a[0]).join(" ~ ")}
+function setOptions(el,list,first){const old=el.value;el.replaceChildren(new Option(first,""),...list.map(v=>new Option(v,v)));if(list.includes(old))el.value=old}
+function updateDistricts(){setOptions($("district"),[...new Set(state.all.filter(e=>!$("province").value||e.region===$("province").value).map(e=>e.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ko")),"전체 시·군·구")}
+function filtered(){let q=$("q").value.trim().toLowerCase(),p=$("province").value,d=$("district").value,[sat,sun]=weekend();let rows=state.all.filter(e=>isValid(e)&&(!q||[e.title,e.address,e.region,e.district,e.place,e.description].join(" ").toLowerCase().includes(q))&&(!p||e.region===p)&&(!d||e.district===d)&&
+(state.mode==="all"||state.mode==="events"&&e.kind==="event"||state.mode==="places"&&e.kind==="place"||state.mode==="free"&&e.kind==="event"&&e.fee_kind==="free"||state.mode==="weekend"&&e.kind==="event"&&e.start_date<=sun&&e.end_date>=sat||state.mode==="saved"&&state.saved.includes(e.id)));
+let s=$("sort").value;rows.sort((a,b)=>s==="distance"&&state.location?(distance(a)??Infinity)-(distance(b)??Infinity):s==="name"?String(a.title).localeCompare(String(b.title),"ko"):s==="date"?(a.start_date||"9999").localeCompare(b.start_date||"9999"):Number(!!url(b.image))-Number(!!url(a.image))||Number(b.kind==="event")-Number(a.kind==="event")||(a.start_date||"9999").localeCompare(b.start_date||"9999"));return rows}
+function save(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];try{localStorage.setItem("harunolja-saved-v5",JSON.stringify(state.saved))}catch{}render()}
+function tag(s,cls=""){return '<span class="tag '+cls+'">'+esc(s)+'</span>'}
+function imageHtml(e){const src=url(e.image);return '<div class="photo"><span class="placeholder" aria-hidden="true">'+(e.kind==="place"?"🌿":"🎈")+'</span>'+(src?'<img loading="lazy" alt="'+esc(e.title)+'" src="'+esc(src)+'" onerror="this.remove()"><span class="credit">'+esc(e.image_credit||e.source||"제공기관")+'</span>':"")+'</div>'}
+function render(){const rows=filtered();$("heading").textContent=labels[state.mode];$("count").textContent=rows.length.toLocaleString("ko-KR")+"개";$("cards").replaceChildren();
+if(!rows.length){$("cards").innerHTML='<div class="empty">조건에 맞는 정보가 없어요. 다른 지역이나 날짜를 선택해 보세요.</div>'}
+for(const e of rows.slice(0,state.limit)){const card=document.createElement("article");card.className="card";const dist=distance(e);card.innerHTML=imageHtml(e)+'<div class="card-content"><div class="tags">'+tag(e.region)+tag(e.kind==="event"?"행사":"가볼 만한 곳",e.kind==="event"?"event":"")+(e.kind==="event"||e.fee_kind!=="unknown"?tag(price(e),e.fee_kind==="free"?"free":""):"")+(dist!==null?tag("직선 "+df(dist),"distance"):"")+'</div><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(when(e))+'</div><div class="meta">'+esc(e.district||e.place||e.address||"장소 확인 필요")+'</div><div class="card-bottom"><button class="detail-link">상세 보기 →</button><button class="heart" aria-label="'+(state.saved.includes(e.id)?"저장 취소":"저장")+'">'+(state.saved.includes(e.id)?"♥":"♡")+'</button></div></div>';card.onclick=()=>showDetail(e);card.querySelector(".heart").onclick=ev=>{ev.stopPropagation();save(e.id)};$("cards").append(card)}
+$("more").hidden=rows.length<=state.limit}
+function findLocation(){if(!navigator.geolocation){$("locStatus").textContent="이 브라우저에서는 위치 확인을 지원하지 않습니다.";return}
+$("locStatus").textContent="위치 권한을 확인하고 있습니다.";navigator.geolocation.getCurrentPosition(pos=>{state.location=[pos.coords.latitude,pos.coords.longitude];$("loc").textContent="⌖ 현재 위치 적용됨";$("sort").value="distance";$("locStatus").textContent="직선거리 기준으로 가까운 순서입니다. 위치는 이 브라우저에서만 계산합니다.";state.limit=30;render();if(state.selected&&$("detail").open)showDetail(state.selected)},()=>{$("locStatus").textContent="위치 확인을 할 수 없습니다. 지역 선택이나 지도 검색을 이용해 주세요.";if($("sort").value==="distance")$("sort").value="default"},{enableHighAccuracy:false,timeout:10000,maximumAge:120000})}
+function link(h,label,primary=false){return '<a class="'+(primary?"primary":"")+'" href="'+esc(h)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'}
+function fact(k,v){return '<div class="fact"><b>'+esc(k)+'</b>'+esc(v||"공식 정보 확인 필요")+'</div>'}
+function showDetail(e){state.selected=e;const p=point(e),dist=distance(e),name=[e.title,e.address].filter(Boolean).join(" "),dest=p?p.join(","):name;
+const map="https://map.naver.com/p/search/"+encodeURIComponent(name),park="https://map.naver.com/p/search/"+encodeURIComponent((e.address||e.title)+" 주차장");
+const direction=type=>{const qs=new URLSearchParams({api:"1",destination:dest,travelmode:type});if(state.location)qs.set("origin",state.location.join(","));return "https://www.google.com/maps/dir/?"+qs.toString()};
+const v=state.visitors.regions?.[e.region],visitor=v?Object.entries(v).map(([k,n])=>'<div class="visitor-row"><span>'+esc(k)+'</span><strong>'+Number(n).toLocaleString("ko-KR")+'명</strong></div>').join(""):"<p>해당 지역의 집계 자료를 아직 제공하지 않습니다.</p>";
+const img=url(e.image),web=url(e.website);
+$("detailBody").innerHTML='<div class="tags">'+tag(e.region)+tag(price(e),e.fee_kind==="free"?"free":"")+'</div><h2>'+esc(e.title)+'</h2>'+(img?'<img class="detail-photo" src="'+esc(img)+'" alt="'+esc(e.title)+'" onerror="this.remove()"><div class="meta">사진: '+esc(e.image_credit||e.source||"제공기관")+'</div>':"")+
+'<div class="detail-grid">'+fact(e.kind==="event"?"행사 일정":"분류",when(e))+fact("장소",e.place||e.address)+fact("입장·이용료",e.fee)+fact("현재 위치에서 직선거리",dist!==null?df(dist):state.location?"좌표 없음":"위치 설정 필요")+fact("운영시간",e.hours)+fact("전화",e.phone)+'</div>'+
+'<section class="detail-section"><h3>이동 방법 및 소요시간</h3><p class="meta">실제 도로 거리와 이동시간은 지도 서비스에서 확인하세요. 직선거리와 다를 수 있습니다.</p><div class="links">'+link(direction("driving"),"자동차 길찾기",true)+link(direction("transit"),"대중교통 길찾기")+link(direction("walking"),"도보 길찾기")+link(map,"네이버 지도")+'</div><p>'+esc(e.transport||"공식 교통 안내 없음 · 지도에서 교통편을 확인해 주세요.")+'</p></section>'+
+'<section class="detail-section"><h3>주차 안내</h3><p>'+esc(e.parking||"공식 주차 정보 없음 · 주변 주차장을 검색해 주세요.")+'</p><div class="links">'+link(park,"주변 주차장 찾기")+'</div></section>'+
+'<section class="detail-section"><h3>전년도 지역 방문자 통계</h3><p class="meta">'+esc(state.visitors.date||"집계일 확인 불가")+' · '+esc(e.region)+' · 이동통신 추정치 (하루 기준)</p>'+visitor+'<p class="warning">지역 전체의 방문 통계입니다. 이 축제의 방문객 수·실시간 혼잡도는 확인되지 않았습니다. 각 집계 유형을 합산하지 않습니다.</p><div class="links">'+link("https://datalab.visitkorea.or.kr/","통계 출처")+'</div></section>'+
+(e.description?'<section class="detail-section"><h3>소개</h3><p>'+esc(e.description)+'</p></section>':"")+
+'<section class="detail-section"><h3>방문 전 확인</h3><div class="links">'+(web?link(web,"제공된 홈페이지",true):"")+link("https://search.naver.com/search.naver?query="+encodeURIComponent(e.title+" "+e.region+" 공식 안내"),"공식 안내 검색")+'<button id="share">공유하기</button></div><p class="meta">정보 출처: '+esc(e.source||"공공데이터")+' · 데이터 수집일: '+esc(e.fetched_date||"확인 필요")+'</p></section><section class="detail-section"><h3>주변 가볼 만한 곳</h3><div class="nearby-list" id="nearby"></div></section>';
+const list=state.all.filter(x=>x.kind==="place"&&x.id!==e.id&&point(x)&&p).map(x=>({x,dist:km(p,point(x))})).filter(x=>x.dist<=20).sort((a,b)=>a.dist-b.dist).slice(0,5);if(!list.length)$("nearby").textContent="근처 장소 정보가 없습니다.";for(const a of list){const b=document.createElement("button");b.innerHTML='<strong>'+esc(a.x.title)+'</strong><br><small>직선거리 '+df(a.dist)+'</small>';b.onclick=()=>showDetail(a.x);$("nearby").append(b)}
+$("share").onclick=async()=>{let u=new URL(location.href);u.searchParams.set("id",e.id);try{if(navigator.share)await navigator.share({title:e.title,url:u.href});else{await navigator.clipboard.writeText(u.href);$("share").textContent="링크 복사됨"}}catch{$("share").textContent="공유할 수 없습니다"}};if(!$("detail").open)$("detail").showModal();$("detail").scrollTop=0}
+async function fetchFile(name){try{const r=await fetch("data/"+name,{cache:"no-store"});if(!r.ok)throw Error();return await r.json()}catch{return null}}
+async function init(){const [ev,pl,vs]=await Promise.all([fetchFile("events.json"),fetchFile("places.json"),fetchFile("visitors.json")]);state.all=[...(Array.isArray(ev?.events)?ev.events:[]).map(e=>normalize(e,"event")),...(Array.isArray(pl?.places)?pl.places:[]).map(e=>normalize(e,"place"))].filter(e=>e.id&&e.title&&isValid(e));state.visitors=vs||{};setOptions($("province"),[...new Set(state.all.map(e=>e.region))].sort((a,b)=>a.localeCompare(b,"ko")),"전국");updateDistricts();
+const sourceStatus=ev?.source_status||pl?.source_status||{},bad=Object.values(sourceStatus).some(x=>typeof x==="object"&&x.state!=="success");$("status").textContent=!ev&&!pl?"공공데이터가 아직 연결되지 않았습니다.":(ev?.updated_at||pl?.updated_at?"최근 수집 시각: "+new Date(ev?.updated_at||pl?.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}):"업데이트 시각 확인 필요")+(bad?" · 일부 데이터는 마지막 수집 자료입니다.":"")+(pl?"":" · 관광지 데이터 준비 중");
+const hero=state.all.find(e=>e.kind==="place"&&url(e.image))||state.all.find(e=>url(e.image));if(hero){$("heroPhoto").innerHTML='<span class="fallback" aria-hidden="true">🌿</span><img src="'+esc(url(hero.image))+'" alt="'+esc(hero.title)+'" onerror="this.remove()"><small>'+esc(hero.title)+" · "+esc(hero.image_credit||hero.source||"")+'</small>'}
+render();let id=new URLSearchParams(location.search).get("id");const e=state.all.find(x=>x.id===id);if(e)showDetail(e)}
+$("loc").onclick=findLocation;$("close").onclick=()=>$("detail").close();$("detail").addEventListener("close",()=>{state.selected=null});$("tabs").onclick=ev=>{const b=ev.target.closest("button[data-mode]");if(!b)return;state.mode=b.dataset.mode;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x===b));state.limit=30;render()};$("search").onsubmit=ev=>{ev.preventDefault();state.limit=30;render()};$("q").oninput=()=>{state.limit=30;render()};$("province").onchange=()=>{updateDistricts();state.limit=30;render()};$("district").onchange=()=>{state.limit=30;render()};$("sort").onchange=()=>{if($("sort").value==="distance"&&!state.location)findLocation();else{state.limit=30;render()}};$("more").onclick=()=>{state.limit+=30;render()};$("reset").onclick=()=>{$("q").value="";$("province").value="";updateDistricts();$("sort").value="default";state.mode="all";state.limit=30;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.mode==="all"));render()};init();
 </script>
-</body></html>
+</body>
+</html>
