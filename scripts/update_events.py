@@ -1,10 +1,13 @@
 import os
 import json
+import re
+import hashlib
 import urllib.request
 import urllib.parse
-import xml.etree.ElementTree as ET
+import datetime as dt
 from pathlib import Path
-from datetime import datetime, timezone, date
+
+TODAY = dt.date.today()
 
 def fetch_json(url, params, key):
     query = urllib.parse.urlencode({**params, "serviceKey": key})
@@ -14,145 +17,166 @@ def fetch_json(url, params, key):
     )
     with urllib.request.urlopen(req, timeout=60) as res:
         raw = res.read().decode("utf-8-sig")
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        return {"_raw": raw[:3000]}
+    return json.loads(raw)
 
-def flatten_items(data):
-    """Handle common data.go.kr response shapes without assuming one wrapper."""
-    found = []
-    def walk(obj):
-        if isinstance(obj, dict):
-            if any(k in obj for k in ("fstvlNm", "UC_SEQ", "MAIN_TITLE")):
-                found.append(obj)
-                return
-            for v in obj.values():
-                walk(v)
-        elif isinstance(obj, list):
-            for v in obj:
-                walk(v)
-    walk(data)
-    return found
-
-def find_total(data):
-    if isinstance(data, dict):
-        for k, v in data.items():
-            if k.lower() in ("totalcount", "total_count") and str(v).isdigit():
-                return int(v)
-            n = find_total(v)
-            if n is not None:
-                return n
-    elif isinstance(data, list):
-        for v in data:
-            n = find_total(v)
-            if n is not None:
-                return n
-    return None
-
-def norm_date(s):
-    s = str(s or "").strip()
-    for fmt in ("%Y-%m-%d", "%Y.%m.%d", "%Y/%m/%d"):
+def extract_date_range(*values):
+    """Parse explicit date ranges such as 2025. 8. 1. ~ 8. 3."""
+    text = " ".join(str(v or "") for v in values)
+    # Normalize separators while retaining date components.
+    pattern = re.compile(
+        r'(?:(20\d{2})\s*[./년-]\s*)?'
+        r'(\d{1,2})\s*[./월-]\s*'
+        r'(\d{1,2})\s*(?:일)?'
+    )
+    matches = list(pattern.finditer(text))
+    dates = []
+    inherited_year = None
+    for m in matches:
+        year = int(m.group(1)) if m.group(1) else inherited_year
+        month, day = int(m.group(2)), int(m.group(3))
+        if year is None:
+            # A date without year is ambiguous; do not guess current year.
+            continue
+        inherited_year = year
         try:
-            return datetime.strptime(s, fmt).date().isoformat()
+            dates.append(dt.date(year, month, day))
         except ValueError:
-            pass
-    return ""
+            continue
+    if not dates:
+        return "", ""
+    # For a single explicit date, treat it as both start and end.
+    return dates[0].isoformat(), dates[-1].isoformat()
 
-def is_current_or_future(start, end):
-    today = date.today()
-    s, e = norm_date(start), norm_date(end)
-    if e:
-        return date.fromisoformat(e) >= today
-    if s:
-        return date.fromisoformat(s) >= today
-    return None  # unknown dates are not silently treated as current
+def future_status(start, end):
+    if not end:
+        return "unknown"
+    try:
+        end_date = dt.date.fromisoformat(end)
+    except ValueError:
+        return "unknown"
+    return "active" if end_date >= TODAY else "expired"
+
+def normalize_image(url):
+    url = str(url or "").strip()
+    if not url:
+        return ""
+    if url.startswith("//"):
+        return "https:" + url
+    if url.startswith("/"):
+        return "https://www.visitbusan.net" + url
+    return url
 
 def collect_busan():
     key = os.environ.get("BUSAN_API_KEY", "").strip()
     if not key:
         raise RuntimeError("BUSAN_API_KEY secret is missing")
     url = "https://apis.data.go.kr/6260000/FestivalService/getFestivalKr"
-    data = fetch_json(url, {"numOfRows": 100, "pageNo": 1, "resultType": "json"}, key)
-    root = data.get("getFestivalKr", data) if isinstance(data, dict) else {}
-    header = root.get("header", {}) if isinstance(root, dict) else {}
+    data = fetch_json(url, {
+        "numOfRows": 100,
+        "pageNo": 1,
+        "resultType": "json"
+    }, key)
+
+    root = data.get("getFestivalKr", data)
+    header = root.get("header", {})
     code = str(header.get("code", header.get("resultCode", "")))
     if code and code != "00":
         raise RuntimeError(f"Busan API error {code}: {header}")
-    raw = root.get("item", [])
-    if not raw:
-        body = root.get("body", {})
-        raw = body.get("items", {}).get("item", []) if isinstance(body, dict) else []
-    if isinstance(raw, dict):
-        raw = [raw]
+
+    rows = root.get("item", [])
+    if isinstance(rows, dict):
+        rows = [rows]
+
     output = []
-    for x in raw or []:
+    for x in rows or []:
+        start, end = extract_date_range(
+            x.get("USAGE_DAY"),
+            x.get("USAGE_DAY_WEEK_AND_TIME")
+        )
+        status = future_status(start, end)
         output.append({
             "id": "busan-" + str(x.get("UC_SEQ", "")),
             "title": x.get("MAIN_TITLE", ""),
             "region": x.get("GUGUN_NM", ""),
-            "place": x.get("MAIN_PLACE", x.get("PLACE", "")),
-            "address": " ".join(z for z in [x.get("ADDR1", ""), x.get("ADDR2", "")] if z),
-            "start_date": norm_date(x.get("USAGE_DAY", "")),
-            "end_date": "",
-            "period_text": x.get("USAGE_DAY_WEEK_AND_TIME", "") or x.get("USAGE_DAY", ""),
+            "place": x.get("MAIN_PLACE") or x.get("PLACE", ""),
+            "address": " ".join(v for v in [x.get("ADDR1", ""), x.get("ADDR2", "")] if v),
+            "start_date": start,
+            "end_date": end,
+            "period_text": x.get("USAGE_DAY_WEEK_AND_TIME") or x.get("USAGE_DAY", ""),
             "fee": x.get("USAGE_AMOUNT", "") or "확인 필요",
             "description": x.get("ITEMCNTNTS", ""),
             "website": x.get("HOMEPAGE_URL", ""),
             "phone": x.get("CNTCT_TEL", ""),
-            "image": x.get("MAIN_IMG_NORMAL", ""),
+            "image": normalize_image(x.get("MAIN_IMG_NORMAL") or x.get("MAIN_IMG_THUMB")),
             "latitude": x.get("LAT", ""),
             "longitude": x.get("LNG", ""),
             "source": "부산광역시 부산축제정보",
-            "schedule_status": "공식 일정 확인 필요"
+            "date_status": status
         })
     return output
+
+def flatten_items(data):
+    found = []
+    def walk(obj):
+        if isinstance(obj, dict):
+            if "fstvlNm" in obj:
+                found.append(obj)
+                return
+            for value in obj.values():
+                walk(value)
+        elif isinstance(obj, list):
+            for value in obj:
+                walk(value)
+    walk(data)
+    return found
 
 def collect_national():
     key = os.environ.get("NATIONAL_FESTIVAL_API_KEY", "").strip()
     if not key:
         raise RuntimeError("NATIONAL_FESTIVAL_API_KEY secret is missing")
-    # Current data.go.kr public-data endpoint and documented query fields.
+
     url = "https://api.data.go.kr/openapi/tn_pubr_public_cltur_fstvl_api"
-    all_rows, page = [], 1
+    all_rows = []
+    page = 1
     while page <= 100:
-        data = fetch_json(url, {"pageNo": page, "numOfRows": 1000, "type": "json"}, key)
-        if "_raw" in data:
-            raise RuntimeError("National API returned non-JSON: " + data["_raw"][:500])
+        data = fetch_json(url, {
+            "pageNo": page,
+            "numOfRows": 1000,
+            "type": "json"
+        }, key)
         rows = flatten_items(data)
         if not rows:
-            # Print response structure safely; never print service key.
-            raise RuntimeError("Could not locate national festival rows. Response keys: " +
-                               ", ".join(data.keys()) if isinstance(data, dict) else "Unexpected response")
+            raise RuntimeError(
+                "National API response did not contain fstvlNm records. "
+                "Check the endpoint/response format in the API guide."
+            )
         all_rows.extend(rows)
-        total = find_total(data)
-        if total is None or len(all_rows) >= total or len(rows) < 1000:
+        if len(rows) < 1000:
             break
         page += 1
 
     output = []
-    seen = set()
     for x in all_rows:
-        title = x.get("fstvlNm", "")
-        start = norm_date(x.get("fstvlStartDate", ""))
-        end = norm_date(x.get("fstvlEndDate", ""))
+        start, end = extract_date_range(
+            x.get("fstvlStartDate"),
+            x.get("fstvlEndDate")
+        )
+        status = future_status(start, end)
         address = x.get("rdnmadr") or x.get("lnmadr") or ""
-        # Provider + title + dates + address forms a stable dedupe key.
-        ident = "|".join([str(x.get("instt_code", "")), str(title), start, end, str(address)])
-        if not title or ident in seen:
-            continue
-        seen.add(ident)
+        stable = "|".join([
+            str(x.get("fstvlNm", "")), str(address), start, end
+        ])
+        ident = hashlib.sha256(stable.encode("utf-8")).hexdigest()[:16]
         output.append({
-            "id": "national-" + str(abs(hash(ident))),
-            "title": title,
-            "region": address,
+            "id": "national-" + ident,
+            "title": x.get("fstvlNm", ""),
+            "region": x.get("ctprvnNm", "") or address,
             "place": x.get("opar", ""),
             "address": address,
             "start_date": start,
             "end_date": end,
-            "period_text": (str(x.get("fstvlStartDate", "")) + " ~ " +
-                            str(x.get("fstvlEndDate", ""))).strip(" ~"),
-            "fee": "공식 정보 확인",
+            "period_text": f'{x.get("fstvlStartDate", "")} ~ {x.get("fstvlEndDate", "")}',
+            "fee": "요금 정보는 주최 측 확인 필요",
             "description": x.get("fstvlCo", ""),
             "website": x.get("homepageUrl", ""),
             "phone": x.get("phoneNumber", ""),
@@ -160,51 +184,65 @@ def collect_national():
             "latitude": x.get("latitude", ""),
             "longitude": x.get("longitude", ""),
             "source": "전국문화축제표준데이터",
-            "reference_date": x.get("referenceDate", ""),
-            "schedule_status": "기간 확인됨" if start and end else "일정 확인 필요"
+            "date_status": status
         })
     return output
 
 def main():
     busan = collect_busan()
     national = collect_national()
-    merged = {}
-    for event in busan + national:
-        # Keep source-specific IDs, but dedupe same title/place/date across sources.
-        key = "|".join([
-            str(event.get("title", "")).strip(),
-            str(event.get("place", "")).strip(),
-            str(event.get("start_date", "")).strip(),
-            str(event.get("end_date", "")).strip()
-        ]).lower()
-        if key not in merged:
-            merged[key] = event
-        elif not merged[key].get("image") and event.get("image"):
-            merged[key] = event
+    combined = busan + national
 
-    events = list(merged.values())
-    today = date.today()
-    for event in events:
-        start = event.get("start_date", "")
-        end = event.get("end_date", "")
-        event["is_current_or_future"] = is_current_or_future(start, end)
-        event["date_note"] = (
-            "종료" if end and date.fromisoformat(end) < today
-            else "진행/예정" if event["is_current_or_future"] is True
-            else "일정 재확인 필요"
-        )
+    # Only publish entries with an explicit, parseable end date that has not passed.
+    # Unknown/recurring schedules are held back until a current date is verified.
+    published = []
+    seen = set()
+    expired_count = 0
+    unknown_count = 0
+
+    for event in combined:
+        status = event.get("date_status", "unknown")
+        if status == "expired":
+            expired_count += 1
+            continue
+        if status == "unknown":
+            unknown_count += 1
+            continue
+
+        key = "|".join([
+            str(event.get("title", "")).strip().lower(),
+            str(event.get("place", "")).strip().lower(),
+            str(event.get("start_date", "")),
+            str(event.get("end_date", ""))
+        ])
+        if key in seen:
+            continue
+        seen.add(key)
+        published.append(event)
+
+    published.sort(key=lambda e: (e.get("start_date", ""), e.get("title", "")))
 
     Path("data").mkdir(exist_ok=True)
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "count": len(events),
-        "sources": ["부산광역시 부산축제정보", "전국문화축제표준데이터"],
-        "events": events
+        "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "count": len(published),
+        "expired_excluded": expired_count,
+        "unknown_date_held_back": unknown_count,
+        "sources": [
+            "부산광역시 부산축제정보",
+            "전국문화축제표준데이터"
+        ],
+        "events": published
     }
     Path("data/events.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8"
     )
-    print(f"Busan: {len(busan)} | National: {len(national)} | Combined: {len(events)}")
+    print(
+        f"Published: {len(published)} | "
+        f"Expired excluded: {expired_count} | "
+        f"Unknown dates held back: {unknown_count}"
+    )
 
 if __name__ == "__main__":
     main()
