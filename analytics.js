@@ -1,7 +1,7 @@
 /* Harunolja V10: Google Analytics 4, opt-in only. Public measurement ID. */
 (function () {
   "use strict";
-  const ID = "G-WZ2EMQ40VF";
+  const ID = "G-Z9NSBZ74XG";
   const DISABLE = "ga-disable-" + ID;
   const KEY = "harunolja.analytics-consent.v1";
   const MAX_AGE = 180 * 86400000;
