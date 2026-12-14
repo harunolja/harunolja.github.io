@@ -42,9 +42,20 @@ jobs:
           mkdir -p public/data
           cp index.html public/
           cp data/events.json data/places.json data/visitors.json public/data/
+      - name: Collect optional YouTube visit videos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -f scripts/update_media.py ]; then
+            python scripts/update_media.py
+          else
+            echo "Media collector not installed yet"
+            printf '{"status":{"state":"waiting"},"records":{}}' > public/data/media.json
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          retention-days: 1
   deploy:
     needs: update
     runs-on: ubuntu-latest
