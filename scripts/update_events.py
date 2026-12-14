@@ -36,7 +36,7 @@ while True:
     header = result.get("header", {})
 
     if str(header.get("resultCode")) != "00":
-        raise SystemExit("API response error")
+        raise SystemExit(f"API response error: code={header.get('resultCode')}, message={header.get('resultMsg')}")
 
     body = result.get("body", {})
     items = body.get("items", [])
