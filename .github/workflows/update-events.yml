@@ -11,7 +11,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     permissions:
       contents: write
     steps:
@@ -28,11 +28,23 @@ jobs:
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
           VISITOR_API_KEY: ${{ secrets.VISITOR_API_KEY }}
         run: python scripts/update_events.py
+      - name: Collect optional nearby places, parking and weather
+        env:
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          PARKING_API_KEY: ${{ secrets.PARKING_API_KEY }}
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
+        run: |
+          if [ -f scripts/update_trip.py ]; then
+            python scripts/update_trip.py
+          else
+            mkdir -p data
+            test -f data/trip.json || printf '{"status":{"state":"waiting"},"records":{}}' > data/trip.json
+          fi
       - name: Save public data to repository
         run: |
           git config user.name "harunolja-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/events.json data/places.json data/visitors.json
+          git add data/events.json data/places.json data/visitors.json data/trip.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Harunolja public data"
             git push origin main
@@ -41,7 +53,7 @@ jobs:
         run: |
           mkdir -p public/data
           cp index.html public/
-          cp data/events.json data/places.json data/visitors.json public/data/
+          cp data/events.json data/places.json data/visitors.json data/trip.json public/data/
       - name: Collect optional YouTube visit videos
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
