@@ -64,6 +64,12 @@ jobs:
             echo "Media collector not installed yet"
             printf '{"status":{"state":"waiting"},"records":{}}' > public/data/media.json
           fi
+      - name: Generate search pages and sitemap
+        env:
+          HARUNOLJA_SITE_URL: ${{ vars.HARUNOLJA_SITE_URL }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
+        run: python scripts/build_search_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
