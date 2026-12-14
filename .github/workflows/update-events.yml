@@ -1,4 +1,4 @@
-name: Update Busan Events
+name: Update Busan and National Events
 
 on:
   schedule:
@@ -14,17 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Collect Busan Events
+      - name: Collect Busan and national festivals
         env:
           BUSAN_API_KEY: ${{ secrets.BUSAN_API_KEY }}
+          NATIONAL_FESTIVAL_API_KEY: ${{ secrets.NATIONAL_FESTIVAL_API_KEY }}
         run: python scripts/update_events.py
 
-      - name: Save Events
+      - name: Commit updated event data
         run: |
           git config user.name "harunolja-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/events.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update festival data"
+            git commit -m "Update national and Busan festival data"
             git push
           fi
