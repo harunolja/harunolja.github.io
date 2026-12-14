@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
@@ -124,10 +125,10 @@ def shell(title, description, canonical, content, indexed=True, img="", schema=N
 <meta name="theme-color" content="#17684e"><meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description[:155])}">
 <meta property="og:url" content="{esc(canonical)}">{f'<meta property="og:image" content="{esc(img)}">' if img else ""}
-{structured}<style>{CSS}</style></head><body>
+{structured}<style>{CSS}</style><script defer src="/analytics.js"></script></head><body>
 <header><div class="wrap head"><a class="logo" href="/">하루놀자<span>.</span></a>{anchor("/", "전국 나들이 찾기")}</div></header>
 <main><div class="wrap">{content}</div></main>
-<footer><div class="wrap"><a href="/">하루놀자</a> · <a href="https://www.data.go.kr/" rel="noopener noreferrer">공공데이터포털</a>
+<footer><div class="wrap"><a href="/">하루놀자</a> · <a href="https://www.data.go.kr/" rel="noopener noreferrer">공공데이터포털</a> · <a href="/privacy/">통계 수집 안내</a>
 <p>공공데이터에 기반한 방문 정보입니다. 일정·요금·운영시간은 변경될 수 있으므로 공식 안내를 확인해 주세요.</p></div></footer></body></html>"""
 
 
@@ -267,6 +268,18 @@ def main():
             print(f"WARNING: ignored invalid {key} token format")
     src = src.replace("<!-- HARUNOLJA_VERIFICATION -->", "\n".join(verification))
     src = src.replace('https://harunolja.github.io/',base+'/')
+    # Build the optional analytics helper and privacy notice with every deployment.
+    helper = Path(__file__).resolve().parent.parent / "analytics.js"
+    if not helper.is_file():
+        raise ValueError("Install the V10 analytics.js file at the repository root first")
+    shutil.copyfile(helper, out/"analytics.js")
+    if '<script defer src="/analytics.js"></script>' not in src:
+        src = src.replace("</head>", '<script defer src="/analytics.js"></script></head>', 1)
+    privacy = """<h1>방문 통계 수집 안내</h1>
+<section class="panel"><h2>선택적 방문 통계</h2><p>하루놀자는 서비스 개선을 위해 동의한 방문자의 방문 페이지, 행사·관광지 상세 조회, 코스 생성과 일반 이용 통계를 Google 애널리틱스 4로 측정합니다. 동의하기 전에는 분석 태그를 불러오지 않습니다. 거부해도 검색·지도·추천 등 모든 기능을 이용할 수 있습니다.</p><p>브라우저·기기 정보, 대략적인 지역 정보, 방문 시간, 유입 경로와 쿠키 식별자 등은 Google의 분석 처리에 사용될 수 있습니다. 하루놀자는 분석 태그에 검색어, 사용자의 정확한 위치 좌표, 예산 입력값, 사용자 계정 식별자를 직접 보내지 않도록 설정했습니다. Google 신호와 광고 개인 맞춤 설정은 비활성화했습니다.</p></section>
+<section class="panel"><h2>선택 변경과 쿠키</h2><p>동의 또는 거부 선택은 이 브라우저에서 최대 180일 동안 유효합니다. 분석 쿠키 만료 기간은 최대 30일로 설정했습니다. 아래 버튼 또는 모든 페이지 하단의 '통계 수집 설정'에서 언제든 동의를 철회할 수 있습니다. 철회 이후 분석 전송을 중단하고 이 사이트에 생성된 분석 쿠키의 삭제를 시도합니다. 이미 수집된 통계까지 소급 삭제되는 것은 아닙니다.</p><button class="btn" type="button" data-haru-consent-settings>통계 수집 설정 변경</button></section>
+<section class="panel"><h2>Google의 데이터 처리</h2><p>동의할 경우 브라우저에서 Google의 분석 서비스로 정보가 전송됩니다. 자세한 처리 및 보존과 이용자 선택권은 Google의 안내를 확인해 주세요.</p><div class="links"><a class="btn" href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a><a class="btn" href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google 서비스의 데이터 사용</a></div><p class="meta">이 페이지는 현재 통계 수집 기능에 관한 안내입니다. 전체 서비스 개인정보처리방침은 정식 상업 운영 전에 별도로 마련합니다.</p></section>"""
+    write(out,"privacy/index.html",shell("방문 통계 수집 안내 | 하루놀자","선택적 방문 통계 수집과 설정 변경 안내",base+"/privacy/",privacy,False))
     root.write_text(src,encoding="utf-8")
     ET.register_namespace("",NS)
     tree = ET.Element(f"{{{NS}}}urlset")
