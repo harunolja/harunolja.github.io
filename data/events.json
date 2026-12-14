@@ -1,72 +1,17 @@
 {
-  "updated_at": "2026-12-14T04:09:01.328351+00:00",
-  "count": 29,
-  "expired_excluded": 1398,
-  "unknown_date_held_back": 4,
+  "updated_at": "2026-12-14T04:37:36.340513+00:00",
+  "count": 26,
   "sources": [
     "부산광역시 부산축제정보",
     "전국문화축제표준데이터"
   ],
+  "source_status": {
+    "busan": "success (0 valid events)",
+    "national": "success (26 valid events)"
+  },
   "events": [
     {
-      "id": "national-85c200149ea4dfc0",
-      "title": "당진 댄스 페스티벌",
-      "region": "충청남도 당진시 석문면 장고항리 1443",
-      "place": "당진시청(미정)",
-      "address": "충청남도 당진시 석문면 장고항리 1443",
-      "start_date": "2026-01-01",
-      "end_date": "2026-12-31",
-      "period_text": "2026-01-01 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
-      "description": "공연+체험",
-      "website": "",
-      "phone": "",
-      "image": "",
-      "latitude": "",
-      "longitude": "",
-      "source": "전국문화축제표준데이터",
-      "date_status": "active"
-    },
-    {
-      "id": "national-fd8b521f6fd636f3",
-      "title": "당진면천읍성축제",
-      "region": "충청남도 당진시 면천면 동문1길 3",
-      "place": "면천읍성",
-      "address": "충청남도 당진시 면천면 동문1길 3",
-      "start_date": "2026-01-01",
-      "end_date": "2026-12-31",
-      "period_text": "2026-01-01 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
-      "description": "공연+체험",
-      "website": "",
-      "phone": "",
-      "image": "",
-      "latitude": "",
-      "longitude": "",
-      "source": "전국문화축제표준데이터",
-      "date_status": "active"
-    },
-    {
-      "id": "national-fb540f2a53960e06",
-      "title": "2026 춘천연극제",
-      "region": "강원특별자치도 춘천시 서부대성로 71",
-      "place": "봄내극장+춘천시공영주차장+춘천농협 엔타 로비 등",
-      "address": "강원특별자치도 춘천시 서부대성로 71",
-      "start_date": "2026-06-11",
-      "end_date": "2026-12-19",
-      "period_text": "2026-06-11 ~ 2026-12-19",
-      "fee": "요금 정보는 주최 측 확인 필요",
-      "description": "관객과 함께 웃고 호흡하는 연극제",
-      "website": "http://citf.or.kr/",
-      "phone": "033-241-4345",
-      "image": "",
-      "latitude": "37.882374",
-      "longitude": "127.731332",
-      "source": "전국문화축제표준데이터",
-      "date_status": "active"
-    },
-    {
-      "id": "national-90b96c0256e9a530",
+      "id": "national-f681347f7dfb4845",
       "title": "제38회 춘천인형극제",
       "region": "강원특별자치도 춘천시 영서로 3017",
       "place": "춘천인형극장 등 춘천시 일원",
@@ -74,7 +19,7 @@
       "start_date": "2026-07-31",
       "end_date": "2026-12-26",
       "period_text": "2026-07-31 ~ 2026-12-26",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "퍼펫카니발 퍼레이드, 국내외 인형극 공연, 아트마켓, 포럼, 부대행사 등",
       "website": "www.cocobau.com",
       "phone": "033-242-8452",
@@ -82,10 +27,11 @@
       "latitude": "37.92101625",
       "longitude": "127.7201045",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-11-08",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-8652b41baae5416e",
+      "id": "national-90c8be30cd80dd8f",
       "title": "2026년 제8회 운정호수공원 불꽃축제",
       "region": "경기도 파주시 경의로 1151",
       "place": "운정호수공원",
@@ -93,7 +39,7 @@
       "start_date": "2026-10-31",
       "end_date": "2026-12-31",
       "period_text": "2026-10-31 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "운정호수공원의 수변공간을 활용한 문화예술공연 불꽃쇼 및 빛조형물 전시 등",
       "website": "https://www.pajucf.or.kr/main/main.php",
       "phone": "031-950-8433",
@@ -101,10 +47,11 @@
       "latitude": "37.720108",
       "longitude": "126.7601224",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-08-13",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-9899e7643d9b8198",
+      "id": "national-d1b8a056a0829143",
       "title": "빛으로 만나는 문화축제",
       "region": "경상남도 고성군 고성읍 동외리 312-34",
       "place": "동외광장",
@@ -112,7 +59,7 @@
       "start_date": "2026-11-25",
       "end_date": "2027-01-31",
       "period_text": "2026-11-25 ~ 2027-01-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "전시",
       "website": "",
       "phone": "",
@@ -120,10 +67,11 @@
       "latitude": "",
       "longitude": "",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-30",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-70fc9de3ae9b28da",
+      "id": "national-70ef09742efe9677",
       "title": "마곡위시빌리지",
       "region": "서울특별시 강서구 마곡동로4길23",
       "place": "마곡문화의거리",
@@ -131,7 +79,7 @@
       "start_date": "2026-11-27",
       "end_date": "2026-12-27",
       "period_text": "2026-11-27 ~ 2026-12-27",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "경관조성+공연 등",
       "website": "",
       "phone": "02-2600-5890",
@@ -139,10 +87,11 @@
       "latitude": "37.55964311",
       "longitude": "126.836199",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-08-27",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-25349d0fc2d00f65",
+      "id": "national-81348a24ccfee269",
       "title": "크리스마스 문화축제",
       "region": "인천광역시 연수구 원인재로 115",
       "place": "연수구청 한마음광장",
@@ -150,7 +99,7 @@
       "start_date": "2026-11-27",
       "end_date": "2027-01-20",
       "period_text": "2026-11-27 ~ 2027-01-20",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "크리스마스트리 경관조성+문화공연",
       "website": "https://www.yeonsu.go.kr/tour/festival/christmas/info.asp",
       "phone": "032-749-7330",
@@ -158,10 +107,11 @@
       "latitude": "37.40949381",
       "longitude": "126.6783379",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-08-22",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-b60e8bc3ba8aa88a",
+      "id": "national-d75a864f94f2ffa4",
       "title": "겨울빛축제",
       "region": "전라남도 함평군 함평읍 곤재로 27",
       "place": "함평엑스포공원",
@@ -169,7 +119,7 @@
       "start_date": "2026-12-01",
       "end_date": "2027-01-01",
       "period_text": "2026-12-01 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "함평의 밤 빛의 향연",
       "website": "https://www.hpftf.or.kr/",
       "phone": "061-320-2239",
@@ -177,10 +127,11 @@
       "latitude": "35.05813923",
       "longitude": "126.5226056",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-03-17",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-744ca6e3e7ea1c15",
+      "id": "national-3ae220c82c2e3844",
       "title": "양림 크리스마스 문화축제",
       "region": "전남광주통합특별시 남구 백서로 92-8",
       "place": "양림오거리+우일선선교사사택",
@@ -188,7 +139,7 @@
       "start_date": "2026-12-01",
       "end_date": "2026-12-31",
       "period_text": "2026-12-01 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "트리점화식+거리퍼레이드+크리스마스 공연+먹거리존",
       "website": "",
       "phone": "062-607-2316",
@@ -196,10 +147,11 @@
       "latitude": "35.140191",
       "longitude": "126.916365",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-11-17",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-ce0f93f33a586086",
+      "id": "national-f6dfb6926235ba0c",
       "title": "광복로겨울빛트리축제",
       "region": "부산광역시 중구 광복중앙로 2",
       "place": "광복로 및 중구 관내 일원",
@@ -207,7 +159,7 @@
       "start_date": "2026-12-04",
       "end_date": "2027-01-31",
       "period_text": "2026-12-04 ~ 2027-01-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "크리스마스트리장식+성탄음악행사+시민참여행사+점등식 등",
       "website": "",
       "phone": "051-600-4085",
@@ -215,10 +167,11 @@
       "latitude": "35.0995432",
       "longitude": "129.0314651",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-23",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-e6f7109eec531fb0",
+      "id": "national-b9068ba228c098e0",
       "title": "한겨울 분천 산타마을 축제",
       "region": "경상북도 봉화군 소천면 분천길 49",
       "place": "분천역",
@@ -226,7 +179,7 @@
       "start_date": "2026-12-19",
       "end_date": "2027-02-14",
       "period_text": "2026-12-19 ~ 2027-02-14",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "산타썰매+크리스마스우체통+소원트리 등",
       "website": "https:/bhftf.or.kr",
       "phone": "054-674-3053",
@@ -234,10 +187,11 @@
       "latitude": "36.93259564",
       "longitude": "129.0586755",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-07",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-ec02de647763ec0b",
+      "id": "national-110dabbd98140605",
       "title": "제8회 수성빛예술제",
       "region": "대구광역시 수성구 두산동 512",
       "place": "수성못 일원(상화동산+동편 산책로 등)",
@@ -245,7 +199,7 @@
       "start_date": "2026-12-24",
       "end_date": "2027-01-03",
       "period_text": "2026-12-24 ~ 2027-01-03",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "빛예술학교 작품 전시 및 드론 아트쇼 등",
       "website": "http://sslaf.kr/",
       "phone": "053-668-1504",
@@ -253,10 +207,11 @@
       "latitude": "35.827641",
       "longitude": "128.617725",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-11-23",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-9a28438babb96e9b",
+      "id": "national-97c99c84dc6e612b",
       "title": "제8회 수성빛예술제",
       "region": "대구광역시 수성구 달구벌대로 2450",
       "place": "수성못 일원",
@@ -264,7 +219,7 @@
       "start_date": "2026-12-24",
       "end_date": "2027-01-03",
       "period_text": "2026-12-24 ~ 2027-01-03",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "문화·예술",
       "website": "https://www.suseong.kr/",
       "phone": "053-666-2000",
@@ -272,10 +227,11 @@
       "latitude": "35.85820008",
       "longitude": "128.6306298",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-07-30",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-22b4a1051a61c08a",
+      "id": "national-07f8348001ae4dcb",
       "title": "산타축제",
       "region": "전북특별자치도 임실군 성수면 도인2길 50",
       "place": "임실치즈테마파크",
@@ -283,7 +239,7 @@
       "start_date": "2026-12-25",
       "end_date": "2026-12-27",
       "period_text": "2026-12-25 ~ 2026-12-27",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "산타 및 겨울 관련 공연 이벤트 체험행사 등",
       "website": "www.cheesepark.kr",
       "phone": "063-643-8850",
@@ -291,10 +247,11 @@
       "latitude": "35.63310329",
       "longitude": "127.3012599",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-08",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-0131691ecbf6b08f",
+      "id": "national-0cb3f54f7b118a21",
       "title": "2026년 변산해넘이축제",
       "region": "전북특별자치도 부안군 변산면 변산로 2100",
       "place": "변산해수욕장 일원",
@@ -302,7 +259,7 @@
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
       "period_text": "2026-12-31 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "공연프로그램+먹거리부스+체험프로그램+불꽃놀이 등",
       "website": "www.buan.go.kr/tour/index.buan",
       "phone": "063-580-4738",
@@ -310,10 +267,11 @@
       "latitude": "35.679491",
       "longitude": "126.530171",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-15",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-1060ca60ba91b7d8",
+      "id": "national-bac2d9c20ce583f4",
       "title": "부산시민의종 타종식",
       "region": "부산광역시 중구 용두산길 37-55(광복동2가)",
       "place": "용두산공원",
@@ -321,7 +279,7 @@
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
       "period_text": "2026-12-31 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "시민의종 타종+문화공연",
       "website": "https://festivalbusan.com/",
       "phone": "051-888-5221",
@@ -329,10 +287,11 @@
       "latitude": "35.100209",
       "longitude": "129.032278",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-15",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-5b1ee64bde504572",
+      "id": "national-72a2fe9cd751fa65",
       "title": "왜목마을 해넘이·해돋이 소원제",
       "region": "충청남도 당진시 석문면 왜목길 27",
       "place": "왜목마을 해수욕장",
@@ -340,7 +299,7 @@
       "start_date": "2026-12-31",
       "end_date": "2027-01-01",
       "period_text": "2026-12-31 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "소원제",
       "website": "",
       "phone": "",
@@ -348,10 +307,11 @@
       "latitude": "",
       "longitude": "",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-07-20",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-1f6396b408566c49",
+      "id": "national-45b635535937ea3a",
       "title": "장승포항송년불꽃축제",
       "region": "경상남도 거제시 장승로 146-12",
       "place": "장승포항 수변공원 일원",
@@ -359,7 +319,7 @@
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
       "period_text": "2026-12-31 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "식전공연+개막식+불꽃연출+식후공연+부대행사 등",
       "website": "",
       "phone": "055-639-3534",
@@ -367,10 +327,11 @@
       "latitude": "34.866879",
       "longitude": "128.726047",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-30",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-b26dd91e3372bf80",
+      "id": "national-9ee337b84c2fbb0c",
       "title": "정서진 해넘이 행사",
       "region": "인천광역시 서해구 정서진1로 41",
       "place": "정서진",
@@ -378,7 +339,7 @@
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
       "period_text": "2026-12-31 ~ 2026-12-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "경관조명행사 + 체험프로그램",
       "website": "https://www.inscc.kr/user/index.php",
       "phone": "032-582-4341",
@@ -386,10 +347,11 @@
       "latitude": "37.55843603",
       "longitude": "126.6074644",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-07-01",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-b5e63dbe54a44523",
+      "id": "national-9307deea4bfc2fb7",
       "title": "해넘이해맞이축제",
       "region": "전남광주통합특별시 해남군 송지면 땅끝마을길 82",
       "place": "땅끝마을일원",
@@ -397,7 +359,7 @@
       "start_date": "2026-12-31",
       "end_date": "2027-01-01",
       "period_text": "2026-12-31 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "땅끝음악회+체험행사+먹거리 등",
       "website": "",
       "phone": "061-530-5158",
@@ -405,10 +367,11 @@
       "latitude": "34.29977814",
       "longitude": "126.5285887",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-27",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-c704846dc606960a",
+      "id": "national-98230331f7358f2b",
       "title": "호미곶한민족해맞이축전",
       "region": "경상북도 포항시 남구 호미곶면 해맞이로 136",
       "place": "호미곶 해맞이광장",
@@ -416,7 +379,7 @@
       "start_date": "2026-12-31",
       "end_date": "2027-01-01",
       "period_text": "2026-12-31 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "호미곶등대 미디어파사드+호랑이탈춤 및 만들기 체험 등",
       "website": "http://www.phcf.or.kr",
       "phone": "054-289-7852",
@@ -424,10 +387,11 @@
       "latitude": "36.07608308",
       "longitude": "129.5665319",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-29",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-707a8d345809bac0",
+      "id": "national-575d97e55cabef8e",
       "title": "2027 신년 해맞이 축제",
       "region": "서울특별시 마포구 하늘공원로 95",
       "place": "하늘공원 동측 정상",
@@ -435,7 +399,7 @@
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
       "period_text": "2027-01-01 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "축하공연+대북타고+일출감상+신년덕담+소원지 작성 등",
       "website": "",
       "phone": "02-3153-8353",
@@ -443,10 +407,11 @@
       "latitude": "",
       "longitude": "",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-20",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-6788cd4ebfda89cc",
+      "id": "national-cce528ac38f437d5",
       "title": "천을산 해맞이",
       "region": "대구광역시 수성구 가천동 산11-3",
       "place": "천을산 정상",
@@ -454,7 +419,7 @@
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
       "period_text": "2027-01-01 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "신년메세지+해오름 퍼포먼스 등",
       "website": "https://www.suseong.kr",
       "phone": "053-666-2163",
@@ -462,10 +427,11 @@
       "latitude": "35.851692",
       "longitude": "128.695018",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-11-23",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-530dc67c9b61c68c",
+      "id": "national-8253441a09a96d05",
       "title": "해맞이축제",
       "region": "대구광역시 서구 새방로 171",
       "place": "와룡산 상리봉+계성고 옆 등산로 초입",
@@ -473,7 +439,7 @@
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
       "period_text": "2027-01-01 ~ 2027-01-01",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "전통문화공연+ 성악공연+ 해맞이 퍼포먼스+ 떡국나눔",
       "website": "http://www.dgs.go.kr/tour/",
       "phone": "053-663-2181",
@@ -481,10 +447,11 @@
       "latitude": "35.87117298",
       "longitude": "128.5283449",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-18",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-0aec638ce30ff304",
+      "id": "national-891f743c256828bf",
       "title": "얼음나라화천 산천어축제",
       "region": "강원특별자치도 화천군 화천읍 산천어길 137",
       "place": "배머리교+화천읍 일원",
@@ -492,7 +459,7 @@
       "start_date": "2027-01-09",
       "end_date": "2027-01-31",
       "period_text": "2027-01-09 ~ 2027-01-31",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "산천어체험+눈/얼음체험+얼음나라방송국+호국이체험존+먹거리등",
       "website": "https://www.narafestival.com/01_icenara/",
       "phone": "1688-3005",
@@ -500,10 +467,11 @@
       "latitude": "38.11250161",
       "longitude": "127.7098432",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-16",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-94a86b4cfa17e2b5",
+      "id": "national-7d773b120f6c29c3",
       "title": "2027 정월대보름 달집태우기 행사",
       "region": "부산광역시 금정구 중앙대로 1777",
       "place": "금정구민 운동장",
@@ -511,7 +479,7 @@
       "start_date": "2027-02-21",
       "end_date": "2027-02-21",
       "period_text": "2027-02-21 ~ 2027-02-21",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "지신밟기+ 문화공연+ 풍물판 굿+ 개회식+ 기원제+ 달집태우기 대동한마당+ 강강술래",
       "website": "",
       "phone": "051-519-4062",
@@ -519,10 +487,11 @@
       "latitude": "35.2420498",
       "longitude": "129.0924585",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-09-14",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-8072a48abc8f67c1",
+      "id": "national-abe2fdf8daa2b365",
       "title": "제21회 철원 화강 다슬기축제",
       "region": "강원특별자치도 철원군 김화읍 청양로 649",
       "place": "김화생활체육공원 및 화강 일원",
@@ -530,7 +499,7 @@
       "start_date": "2027-08-05",
       "end_date": "2027-08-07",
       "period_text": "2027-08-05 ~ 2027-08-07",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "개막행사, 황금다슬기잡기 등 체험프로그램, 축하공연 등",
       "website": "https://gcwcf.or.kr",
       "phone": "033-450-3600",
@@ -538,10 +507,11 @@
       "latitude": "38.249835",
       "longitude": "127.4136594",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-13",
+      "date_status": "일정 확인됨"
     },
     {
-      "id": "national-3ca8af69669ef58e",
+      "id": "national-6ec6d3cc3f8258fc",
       "title": "제45회 태봉제",
       "region": "강원특별자치도 철원군 갈말읍 갈말로 53-1",
       "place": "철원 종합운동장 일원",
@@ -549,7 +519,7 @@
       "start_date": "2027-10-01",
       "end_date": "2027-10-02",
       "period_text": "2027-10-01 ~ 2027-10-02",
-      "fee": "요금 정보는 주최 측 확인 필요",
+      "fee": "요금 확인 필요",
       "description": "태봉제례, 군민한마음체육대회 등",
       "website": "https://gcwcf.or.kr",
       "phone": "033-450-3600",
@@ -557,7 +527,8 @@
       "latitude": "38.15937036",
       "longitude": "127.2996847",
       "source": "전국문화축제표준데이터",
-      "date_status": "active"
+      "reference_date": "2026-10-13",
+      "date_status": "일정 확인됨"
     }
   ]
 }
