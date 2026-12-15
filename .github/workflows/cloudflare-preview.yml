@@ -1,0 +1,189 @@
+name: Harunolja Cloudflare preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_to_cloudflare:
+        description: "Publish a test copy to Cloudflare (requires two Cloudflare secrets)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: harunolja-cloudflare-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get public files from a recent successful GitHub Pages run
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_ids="$(gh run list --repo "$GITHUB_REPOSITORY" \
+            --workflow update-events.yml --branch main --status success \
+            --limit 6 --json databaseId --jq '.[].databaseId')"
+          if [ -z "$run_ids" ]; then
+            echo "::error::No successful main-branch update-events.yml run. Run the existing workflow first."
+            exit 1
+          fi
+          while IFS= read -r run_id; do
+            [[ "$run_id" =~ ^[0-9]+$ ]] || continue
+            snapshot="$(mktemp -d "$RUNNER_TEMP/harunolja-pages.XXXXXX")"
+            if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
+                --name github-pages --dir "$snapshot" && [ -s "$snapshot/artifact.tar" ]; then
+              echo "pages_tar=$snapshot/artifact.tar" >> "$GITHUB_OUTPUT"
+              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            rm -rf "$snapshot"
+          done <<< "$run_ids"
+          echo "::error::The Pages artifact has expired or was not found. Run Update and publish Harunolja, wait for success, then retry this preview."
+          exit 1
+
+      - name: Make a noindex test copy without production tracking
+        env:
+          PAGES_TAR: ${{ steps.source.outputs.pages_tar }}
+          SOURCE_RUN: ${{ steps.source.outputs.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          work = Path("harunolja-preview-output")
+          output = work / "public"
+          output.mkdir(parents=True, exist_ok=False)
+          root_files = {"index.html", "privacy/index.html"}
+          json_files = {f"data/{name}.json" for name in ("events", "places", "visitors", "media", "trip")}
+          detail_region = re.compile(r"(?:detail|region)/[A-Za-z0-9_-]{1,100}/index\.html")
+          allowed = lambda p: p in (root_files | json_files) or detail_region.fullmatch(p)
+          verify = re.compile(r'<meta\b[^>]*\bname\s*=\s*["\'](?:google|naver)-site-verification["\'][^>]*>', re.I)
+          robots = re.compile(r'<meta\b[^>]*\bname\s*=\s*["\']robots["\'][^>]*>', re.I)
+          analytics = re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\'](?:\./|/)?analytics\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', re.I)
+          marker = '<aside style="padding:7px 12px;background:#ecf4e7;color:#244537;text-align:center;font:600 13px system-ui">테스트 배포 · 이 주소에서는 방문 통계를 수집하지 않습니다</aside>'
+          notice = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>테스트 배포의 방문 통계</title></head><body><main style="max-width:40em;margin:30px auto;padding:16px;font:16px/1.6 system-ui"><h1>방문 통계는 꺼져 있어요</h1><p>하루놀자 테스트 배포에서는 Google 애널리틱스를 사용하지 않습니다.</p><a href="/">하루놀자 테스트 홈</a></main></body></html>'
+          seen = set()
+          total = 0
+          with tarfile.open(os.environ["PAGES_TAR"], "r|*") as source:
+              for item in source:
+                  path = PurePosixPath(item.name)
+                  if path.is_absolute() or ".." in path.parts or "\\" in item.name:
+                      raise SystemExit("Unsafe archive path")
+                  key = path.as_posix()
+                  if not allowed(key):
+                      continue
+                  if not item.isfile() or key in seen:
+                      raise SystemExit("Non-regular or duplicate allowed asset")
+                  if item.size >= 25 * 1024 * 1024 or total + item.size > 128 * 1024 * 1024 or len(seen) >= 19_995:
+                      raise SystemExit("Preview asset size or count limit exceeded")
+                  f = source.extractfile(item)
+                  if f is None:
+                      raise SystemExit("Could not read asset")
+                  buf = f.read()
+                  total += len(buf)
+                  seen.add(key)
+                  if key.endswith(".html"):
+                      s = notice if key == "privacy/index.html" else buf.decode("utf-8")
+                      s = robots.sub("", verify.sub("", analytics.sub("", s)))
+                      if re.search(r'<script\b[^>]*\bsrc\b', s, re.I) or re.search(r'googletagmanager\.com|google-analytics\.com', s, re.I):
+                          raise SystemExit(f"Unexpected analytics or external script in {key}")
+                      s, n = re.subn(r'</head\s*>', '<meta name="robots" content="noindex,nofollow"></head>', s, count=1, flags=re.I)
+                      if n != 1:
+                          raise SystemExit(f"No head in {key}")
+                      if key == "index.html":
+                          s, n = re.subn(r'<body\b[^>]*>', lambda m: m.group(0) + marker, s, count=1, flags=re.I)
+                          if n != 1:
+                              raise SystemExit("No body in index.html")
+                      buf = s.encode("utf-8")
+                  elif key.endswith(".json"):
+                      parsed = json.loads(buf)
+                      if not isinstance(parsed, dict):
+                          raise SystemExit(f"Unexpected public data shape: {key}")
+                  target = output / key
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(buf)
+
+          required = {"index.html", "data/events.json", "data/places.json"}
+          if not required <= seen:
+              raise SystemExit("Missing required Harunolja files: " + ", ".join(sorted(required - seen)))
+          if not any(p.startswith("detail/") for p in seen):
+              raise SystemExit("No SEO detail pages in the source deployment; use a current Harunolja run")
+
+          (output / "_headers").write_text(
+              "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n"
+              "  Referrer-Policy: strict-origin-when-cross-origin\n"
+              "  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'\n",
+              encoding="utf-8",
+          )
+          # Crawlers must be allowed to see the noindex header; do not list the live sitemap here.
+          (output / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+          (output / "404.html").write_text(
+              '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>페이지를 찾을 수 없어요</title></head><body><main><h1>페이지를 찾을 수 없어요</h1><p>이 테스트 배포에 없는 페이지예요.</p><a href="/">하루놀자 테스트 홈</a></main></body></html>',
+              encoding="utf-8",
+          )
+          config = {
+              "name": "harunolja-migration-preview",
+              "compatibility_date": "2026-12-15",
+              "workers_dev": True,
+              "preview_urls": False,
+              "assets": {
+                  "directory": "./public",
+                  "html_handling": "auto-trailing-slash",
+                  "not_found_handling": "404-page",
+              },
+          }
+          (work / "wrangler.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+          has_mobile = 'id="mobileNav"' in (output / "index.html").read_text(encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("# Harunolja Cloudflare test copy\n\n")
+              summary.write(f"- Source: [{os.environ['SOURCE_RUN']}](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['SOURCE_RUN']})\n")
+              summary.write(f"- Public files copied: {len(seen)}\n")
+              summary.write(f"- V11 mobile navigation: {'present' if has_mobile else 'not present in source'}\n")
+              summary.write("- Preview analytics: off; search indexing: noindex.\n")
+          print(f"Preview prepared: {len(seen)} public files, V11 mobile menu: {has_mobile}")
+          PY
+
+      - name: Save reusable Cloudflare static assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: harunolja-cloudflare-test-assets
+          path: |
+            harunolja-preview-output/public/
+            harunolja-preview-output/wrangler.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Check Cloudflare setup
+        if: inputs.deploy_to_cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID in repository Actions secrets"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN in repository Actions secrets"; exit 1; }
+
+      - name: Deploy the independent preview Worker
+        if: inputs.deploy_to_cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: harunolja-preview-output
+          command: deploy
+          wranglerVersion: "4.102.0"
